@@ -1,12 +1,1083 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portland Car Buyers</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portland Car Buyers LLC pays cash for cars, junk cars, used cars, and scrap vehicles with same-day pickup and free towing in Portland, Vancouver, Beaverton, Gresham, Hillsboro, Salem, and nearby areas." />
+  <title>Portland Car Buyers LLC | Cash for Cars Paid Today</title>
+  <style>
+    :root {
+      --green: #00ff7f;
+      --deep-green: #061b10;
+      --gold: #ffd700;
+      --dark: #050505;
+      --card: rgba(255, 255, 255, 0.08);
+      --muted: #b8c2bd;
+      --white: #ffffff;
+      --danger: #ff4d4d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .money-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0, 255, 127, 0.18), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.14), transparent 26%),
+        linear-gradient(135deg, #030303 0%, #07170f 50%, #020202 100%);
+      z-index: -3;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .ticker {
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), #fff4a3, var(--green));
+      color: #08110b;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      font-size: 0.86rem;
+    }
+
+    .ticker span {
+      display: inline-block;
+      padding: 10px 0;
+      animation: ticker 24s linear infinite;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(18px);
+      background: rgba(3, 9, 6, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav {
+      max-width: 1220px;
+      margin: auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+      font-size: 1.15rem;
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: #061b10;
+      background: linear-gradient(135deg, var(--gold), var(--green));
+      box-shadow: 0 0 30px rgba(0, 255, 127, 0.25);
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .call-pill {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold), var(--green));
+      color: #06130b;
+      font-weight: 950;
+      box-shadow: 0 10px 30px rgba(0, 255, 127, 0.18);
+    }
+
+    .hero {
+      min-height: 92vh;
+      max-width: 1220px;
+      margin: auto;
+      padding: 72px 20px 40px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      border: 1px solid rgba(255, 215, 0, 0.28);
+      background: rgba(255, 215, 0, 0.08);
+      color: #ffe875;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 6.8rem);
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+      text-transform: uppercase;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold), #fff3a3, var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      margin-top: 24px;
+      color: #d9e5df;
+      max-width: 650px;
+      font-size: 1.22rem;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 22px;
+      border-radius: 16px;
+      font-weight: 950;
+      font-size: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--green));
+      color: #06130b;
+      box-shadow: 0 18px 45px rgba(0, 255, 127, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .quote-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 34px;
+      padding: 24px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+    }
+
+    .quote-card::before {
+      content: "";
+      position: absolute;
+      inset: -120px -80px auto auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.34), transparent 64%);
+      pointer-events: none;
+    }
+
+    .quote-header {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .quote-header h2 {
+      font-size: 1.75rem;
+      letter-spacing: -0.04em;
+    }
+
+    .live-dot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-weight: 950;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(0, 255, 127, 0.75);
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 14px rgba(0, 255, 127, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 255, 127, 0); }
+    }
+
+    .form-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-grid .full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.78rem;
+      color: #d9e5df;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      padding: 14px 14px;
+      border-radius: 14px;
+      outline: none;
+      font-size: 0.98rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(0, 255, 127, 0.09);
+    }
+
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    .estimate-box {
+      margin: 16px 0;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(0, 255, 127, 0.08);
+      border: 1px solid rgba(0, 255, 127, 0.18);
+    }
+
+    .estimate-label {
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+
+    .estimate-value {
+      margin-top: 5px;
+      font-size: 2rem;
+      font-weight: 950;
+      color: var(--green);
+      letter-spacing: -0.05em;
+    }
+
+    .micro {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    section {
+      max-width: 1220px;
+      margin: auto;
+      padding: 82px 20px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    h2.section-title {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1;
+      letter-spacing: -0.07em;
+      max-width: 760px;
+    }
+
+    .section-note {
+      max-width: 360px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 200px;
+      padding: 22px;
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 215, 0, 0.36);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(255, 215, 0, 0.13);
+      color: var(--gold);
+      font-size: 1.65rem;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 650;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .step {
+      padding: 28px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.12), rgba(255, 255, 255, 0.06));
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-number {
+      font-size: 4rem;
+      line-height: 0.85;
+      font-weight: 950;
+      color: rgba(255, 215, 0, 0.22);
+      margin-bottom: 20px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .big-panel {
+      border-radius: 34px;
+      padding: 34px;
+      background: linear-gradient(135deg, rgba(0, 255, 127, 0.12), rgba(255, 215, 0, 0.09));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .big-panel h2 {
+      font-size: clamp(2.2rem, 4vw, 4.6rem);
+      letter-spacing: -0.08em;
+      line-height: 0.95;
+      margin-bottom: 20px;
+    }
+
+    .big-panel p {
+      color: #d9e5df;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      font-weight: 700;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .check {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-weight: 850;
+      color: #edf7f2;
+    }
+
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .review {
+      padding: 24px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+    }
+
+    .review p {
+      color: #d9e5df;
+      line-height: 1.65;
+      font-weight: 700;
+    }
+
+    .review strong {
+      display: block;
+      margin-top: 16px;
+      color: #fff;
+    }
+
+    .areas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .area-chip {
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d9e5df;
+      font-weight: 850;
+      font-size: 0.88rem;
+    }
+
+    .faq {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 20px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 950;
+      font-size: 1.05rem;
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .cta-strip {
+      max-width: 1220px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .cta-inner {
+      border-radius: 34px;
+      padding: 38px;
+      background: linear-gradient(135deg, var(--gold), var(--green));
+      color: #06130b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      box-shadow: 0 28px 80px rgba(0, 255, 127, 0.22);
+    }
+
+    .cta-inner h2 {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 0.95;
+      letter-spacing: -0.07em;
+    }
+
+    .cta-inner .btn {
+      background: #06130b;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    footer {
+      padding: 44px 20px 110px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 1220px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 0.7fr;
+      gap: 24px;
+    }
+
+    footer strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .sticky-mobile {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 1001;
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 18px;
+      bottom: 92px;
+      z-index: 2000;
+      background: rgba(6, 19, 11, 0.96);
+      border: 1px solid rgba(0, 255, 127, 0.25);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+      color: #fff;
+      padding: 14px 16px;
+      border-radius: 18px;
+      max-width: 330px;
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      font-weight: 850;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 940px) {
+      .nav-links { display: none; }
+      .hero, .split { grid-template-columns: 1fr; }
+      .hero { padding-top: 50px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .steps, .reviews { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-note { margin-top: 16px; }
+      .cta-inner { display: block; }
+      .cta-inner .btn { margin-top: 20px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .sticky-mobile { display: grid; }
+    }
+
+    @media (max-width: 620px) {
+      .ticker { font-size: 0.78rem; }
+      .nav { padding: 12px 14px; }
+      .call-pill { display: none; }
+      .hero { min-height: auto; padding: 42px 14px 24px; }
+      .quote-card { border-radius: 24px; padding: 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      section { padding: 58px 14px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .cta-strip { padding: 14px; }
+      .cta-inner { padding: 28px; border-radius: 26px; }
+    }
+  </style>
 </head>
 <body>
-    <h1>Welcome to Portland Car Buyers!</h1>
-    <p>Your one-stop shop for all your car buying needs in Portland.</p>
+  <div class="money-bg"></div>
+  <div class="noise"></div>
+
+  <div class="ticker" aria-label="Promotional message">
+    <span>💰 SAME-DAY CASH FOR CARS • FREE TOWING • RUNNING OR NOT • PORTLAND • VANCOUVER • BEAVERTON • GRESHAM • HILLSBORO • SALEM • GET PAID TODAY • &nbsp;&nbsp;&nbsp; 💰 SAME-DAY CASH FOR CARS • FREE TOWING • RUNNING OR NOT • PORTLAND • VANCOUVER • BEAVERTON • GRESHAM • HILLSBORO • SALEM • GET PAID TODAY • </span>
+  </div>
+
+  <header>
+    <nav class="nav">
+      <a class="logo" href="#top" aria-label="Portland Car Buyers home">
+        <span class="logo-mark">PCB</span>
+        <span>Portland<br/>Car Buyers</span>
+      </a>
+      <div class="nav-links">
+        <a href="#how">How It Works</a>
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#areas">Areas</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="call-pill" href="tel:9738560797">📞 (973) 856-0797</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="badge">⚡ Same-Day Pickup</span>
+          <span class="badge">🚚 Free Towing</span>
+          <span class="badge">💵 Paid Today</span>
+        </div>
+        <h1>Turn That Car Into <span class="gold-text">Cash Today.</span></h1>
+        <p class="hero-copy">
+          Junk car, used car, damaged car, non-running car — Portland Car Buyers LLC makes it simple. Get a fast offer, schedule pickup, and walk away with money in your hand.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quote">🔥 Get My Cash Offer</a>
+          <a class="btn btn-secondary" href="tel:9738560797">📞 Call Now</a>
+        </div>
+        <div class="hero-proof">
+          <span>⭐ 67 Google reviews</span>
+          <span>✅ Valid ID + title/registration</span>
+          <span>✅ No hidden towing fees</span>
+        </div>
+      </div>
+
+      <aside class="quote-card" id="quote" aria-label="Instant quote form">
+        <div class="quote-header">
+          <div>
+            <h2>Instant Cash Quote</h2>
+            <p class="micro">Answer a few details. The estimate updates live.</p>
+          </div>
+          <div class="live-dot"><span class="pulse"></span>LIVE</div>
+        </div>
+
+        <form id="leadForm">
+          <div class="form-grid">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" placeholder="Best number" required />
+            </div>
+            <div>
+              <label for="year">Year</label>
+              <select id="year" name="year">
+                <option value="2020">2020 or newer</option>
+                <option value="2015">2015 - 2019</option>
+                <option value="2010">2010 - 2014</option>
+                <option value="2005">2005 - 2009</option>
+                <option value="2000">2004 or older</option>
+              </select>
+            </div>
+            <div>
+              <label for="condition">Condition</label>
+              <select id="condition" name="condition">
+                <option value="great">Runs great</option>
+                <option value="okay">Runs but needs work</option>
+                <option value="damaged">Damaged / accident</option>
+                <option value="dead">Does not run</option>
+                <option value="scrap">Scrap / parts car</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="vehicle">Vehicle</label>
+              <input id="vehicle" name="vehicle" placeholder="Example: 2011 Toyota Camry" required />
+            </div>
+            <div class="full">
+              <label for="location">Pickup Location</label>
+              <input id="location" name="location" placeholder="City or ZIP" />
+            </div>
+            <div class="full">
+              <label for="notes">Anything we should know?</label>
+              <textarea id="notes" name="notes" placeholder="Title status, mileage, damage, missing parts, etc."></textarea>
+            </div>
+          </div>
+
+          <div class="estimate-box">
+            <div class="estimate-label">Estimated cash range</div>
+            <div class="estimate-value" id="estimate">$700 - $2,400</div>
+            <p class="micro">Final offer depends on vehicle details, title status, condition, market value, and pickup location.</p>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="width:100%;">🚀 Send My Quote Request</button>
+          <p class="micro">Need it faster? Call <a href="tel:9738560797" style="color:var(--gold);font-weight:950;">(973) 856-0797</a>.</p>
+        </form>
+      </aside>
+    </section>
+
+    <section id="how">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">3-Step Cash Flow</div>
+          <h2 class="section-title">From driveway problem to payday.</h2>
+        </div>
+        <p class="section-note">Designed for people who want the car gone without Craigslist games, lowballers, tow bills, or wasted weekends.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Tell us what you have</h3>
+          <p class="micro">Send the year, make, model, location, condition, and title status.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Get a real offer</h3>
+          <p class="micro">We evaluate the vehicle and give you a fast, fair cash offer.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Pickup + payment</h3>
+          <p class="micro">We coordinate pickup, handle the paperwork, tow it free, and pay you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Services</div>
+          <h2 class="section-title">We buy almost anything with wheels.</h2>
+        </div>
+        <p class="section-note">Running, dead, wrecked, old, unwanted, or ready for scrap — make the call and turn it into money.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">💵</div>
+          <h3>Cash for Cars</h3>
+          <p>Fast same-day cash offers for used vehicles without private-sale stress.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧲</div>
+          <h3>Junk Car Removal</h3>
+          <p>Clear your driveway, yard, lot, or garage and get paid for the vehicle.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🚚</div>
+          <h3>Free Towing</h3>
+          <p>No tow bill surprise. We coordinate pickup when we buy your vehicle.</p>
+        </article>
+        <article class="card">
+          <div class="icon">♻️</div>
+          <h3>Scrap + Metal</h3>
+          <p>Responsible vehicle recycling and metal processing options for scrap cars.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="split">
+        <div class="big-panel">
+          <h2>Don’t let a dead car drain your space.</h2>
+          <p>Every day that car sits, it loses value and steals room from your life. Portland Car Buyers LLC keeps it simple: fair offer, fast pickup, instant payment, less stress.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quote">Get Paid Today</a>
+            <a class="btn btn-secondary" href="mailto:portlandcarbuyers@gmail.com">Email Us</a>
+          </div>
+        </div>
+        <div class="check-list">
+          <div class="check">✅ We buy cars in any condition</div>
+          <div class="check">✅ Cash in hand when the deal is done</div>
+          <div class="check">✅ Free towing with vehicle purchase</div>
+          <div class="check">✅ Simple paperwork: ID + proof of ownership</div>
+          <div class="check">✅ Local service across Portland metro and nearby areas</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Social Proof</div>
+          <h2 class="section-title">Real reviews. Real speed. Real cash.</h2>
+        </div>
+        <p class="section-note">The current brand already has strong review material — this redesign pushes that trust above the fold and throughout the funnel.</p>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“Selling my car was quick and stress-free. They gave me a solid cash offer and stuck to it — no hidden fees.”</p>
+          <strong>Michele A.</strong>
+        </article>
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“Tow truck showed up within an hour. Paid cash upon arrival. Very smooth and easy process.”</p>
+          <strong>Justen P.</strong>
+        </article>
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“Really quick and easy to get things done. Friendly and fair. I’d definitely refer others.”</p>
+          <strong>Missy</strong>
+        </article>
+      </div>
+    </section>
+
+    <section id="areas">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Service Areas</div>
+          <h2 class="section-title">Portland metro and beyond.</h2>
+        </div>
+        <p class="section-note">Use this section for local SEO and ad landing pages by swapping city names into the headline.</p>
+      </div>
+      <div class="areas">
+        <span class="area-chip">Portland, OR</span><span class="area-chip">Vancouver, WA</span><span class="area-chip">Gresham, OR</span><span class="area-chip">Beaverton, OR</span><span class="area-chip">Hillsboro, OR</span><span class="area-chip">Tigard, OR</span><span class="area-chip">Lake Oswego, OR</span><span class="area-chip">Tualatin, OR</span><span class="area-chip">Oregon City, OR</span><span class="area-chip">Happy Valley, OR</span><span class="area-chip">Milwaukie, OR</span><span class="area-chip">Salem, OR</span><span class="area-chip">Longview, WA</span><span class="area-chip">Kelso, WA</span><span class="area-chip">Battle Ground, WA</span><span class="area-chip">Camas, WA</span>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">FAQ</div>
+          <h2 class="section-title">Questions people ask before they sell.</h2>
+        </div>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Do you buy cars that do not run?</summary>
+          <p>Yes. The page is built around buying running, damaged, non-running, junk, scrap, and parts vehicles.</p>
+        </details>
+        <details>
+          <summary>What paperwork do I need?</summary>
+          <p>A valid ID and proof of ownership, such as a vehicle title or registration. The final bill of sale completes the deal.</p>
+        </details>
+        <details>
+          <summary>Is towing really free?</summary>
+          <p>Free towing is positioned as part of the vehicle purchase. Confirm pickup details during the quote call.</p>
+        </details>
+        <details>
+          <summary>How fast can I get paid?</summary>
+          <p>The offer flow is designed for same-day payment and pickup whenever scheduling and vehicle details allow it.</p>
+        </details>
+      </div>
+    </section>
+
+    <div class="cta-strip">
+      <div class="cta-inner">
+        <div>
+          <div style="font-weight:950;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;">Ready now?</div>
+          <h2>Get the car gone. Get the money today.</h2>
+        </div>
+        <a class="btn" href="tel:9738560797">📞 Call Now</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Portland Car Buyers LLC</strong>
+        <p>Cash for cars, junk car removal, used car buying, free towing, and scrap vehicle services across Portland metro and nearby areas.</p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p><a href="tel:9738560797">(973) 856-0797</a></p>
+        <p><a href="mailto:portlandcarbuyers@gmail.com">portlandcarbuyers@gmail.com</a></p>
+      </div>
+      <div>
+        <strong>Quick Links</strong>
+        <p><a href="#quote">Get Quote</a></p>
+        <p><a href="#services">Services</a></p>
+        <p><a href="#reviews">Reviews</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-mobile">
+    <a class="btn btn-secondary" href="#quote">Get Quote</a>
+    <a class="btn btn-primary" href="tel:9738560797">Call Now</a>
+  </div>
+
+  <div class="toast" id="toast">🔥 Someone in Portland just requested a cash offer.</div>
+
+  <script>
+    const year = document.getElementById('year');
+    const condition = document.getElementById('condition');
+    const estimate = document.getElementById('estimate');
+    const form = document.getElementById('leadForm');
+    const toast = document.getElementById('toast');
+
+    function calculateEstimate() {
+      const yearValue = Number(year.value);
+      const conditionValue = condition.value;
+      let low = 400;
+      let high = 1400;
+
+      if (yearValue >= 2020) { low += 2200; high += 6500; }
+      else if (yearValue >= 2015) { low += 1400; high += 4400; }
+      else if (yearValue >= 2010) { low += 800; high += 2600; }
+      else if (yearValue >= 2005) { low += 300; high += 1600; }
+      else { low += 0; high += 900; }
+
+      const conditionAdjustments = {
+        great: [900, 2600],
+        okay: [450, 1400],
+        damaged: [100, 700],
+        dead: [-100, 350],
+        scrap: [-250, 150]
+      };
+
+      const [lowAdj, highAdj] = conditionAdjustments[conditionValue];
+      low = Math.max(150, low + lowAdj);
+      high = Math.max(low + 300, high + highAdj);
+
+      estimate.textContent = `$${low.toLocaleString()} - $${high.toLocaleString()}`;
+    }
+
+    year.addEventListener('change', calculateEstimate);
+    condition.addEventListener('change', calculateEstimate);
+    calculateEstimate();
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const data = new FormData(form);
+      const lead = Object.fromEntries(data.entries());
+      const subject = encodeURIComponent(`Cash Offer Request: ${lead.vehicle || 'Vehicle'}`);
+      const body = encodeURIComponent(
+        `New cash offer request\n\nName: ${lead.name}\nPhone: ${lead.phone}\nVehicle: ${lead.vehicle}\nYear Range: ${lead.year}\nCondition: ${lead.condition}\nLocation: ${lead.location}\nNotes: ${lead.notes}\nEstimate Shown: ${estimate.textContent}`
+      );
+      window.location.href = `mailto:portlandcarbuyers@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    const notifications = [
+      '💵 Portland driver requested a cash offer for a Toyota Camry.',
+      '🚚 Free pickup scheduled in Beaverton.',
+      '🔥 Vancouver seller just asked for same-day towing.',
+      '✅ Hillsboro customer started a junk car quote.',
+      '💰 Gresham seller is turning a dead car into cash.'
+    ];
+
+    let toastIndex = 0;
+    function showToast() {
+      toast.textContent = notifications[toastIndex % notifications.length];
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4200);
+      toastIndex++;
+    }
+
+    setTimeout(showToast, 1800);
+    setInterval(showToast, 9500);
+
+    const revealItems = document.querySelectorAll('.card, .step, .review, .big-panel, .check');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.animate([
+            { opacity: 0, transform: 'translateY(18px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 520, easing: 'ease-out', fill: 'forwards' });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach(item => {
+      item.style.opacity = 0;
+      observer.observe(item);
+    });
+  </script>
 </body>
 </html>
